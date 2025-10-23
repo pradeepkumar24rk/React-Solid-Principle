@@ -1,46 +1,66 @@
-# Getting Started with Create React App
+ **SOLID principles** 
+---
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+## 1. Single Responsibility Principle (SRP)
 
-## Available Scripts
+### What it means:
+A component or module should do **one thing only** and do it well.
 
-In the project directory, you can run:
+### In React:
+Split your logic and UI. For example, a `UserCard` component should only render the user’s info, while a `useUser` hook should handle fetching that info.
 
-### `npm start`
+### Why it matters:
+- Easier to test: You can mock `useUser` separately.
+- Easier to reuse: `UserCard` can be used with any user data source.
+---
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+## 2. Open/Closed Principle (OCP)
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+### What it means:
+Your code should be **open for extension**, but **closed for modification**.
 
-### `npm test`
+### In React:
+Design components like `Button` with props like `variant`. You can add new variants without changing the core logic.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+### Why it matters:
+- Avoids regressions when adding features.
+- Makes components flexible and future-proof.
+---
 
-### `npm run build`
+## 3. Liskov Substitution Principle (LSP)
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+### What it means:
+You should be able to replace a base type with a subtype without breaking the app.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### In React:
+If you have a `FieldProps` interface, both `TextField` and `EmailField` should behave the same way when used in a form builder.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+### Why it matters:
+- Promotes polymorphism.
+- Makes your forms and UI components interchangeable.
+---
 
-### `npm run eject`
+## 4. Interface Segregation Principle (ISP)
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+### What it means:
+Don’t force components to depend on props they don’t use.
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+### In React:
+Split props into smaller interfaces like `Clickable` and `Linkable`. `Button` uses `onClick`, `Anchor` uses `href`.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+### Why it matters:
+- Cleaner props.
+- Easier to maintain and test.
+---
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+## 5. Dependency Inversion Principle (DIP)
 
-## Learn More
+### What it means:
+High-level modules shouldn’t depend on low-level details. Both should depend on abstractions.
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+### In React:
+Inject services like `UserService` via interfaces (`IUserService`). Your hook (`useUser`) depends on the interface, not the implementation.
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+### Why it matters:
+- Easy to mock in tests.
+- Swap real API with mock or stub without changing logic.
