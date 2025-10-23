@@ -1,26 +1,31 @@
-import React from 'react';
-import logo from './logo.svg';
-import './App.css';
+import EmailInput from './components/EmailInput';
+import TextInput from './components/TextInput';
+import { UserCard } from './components/UserCard';
+import { useUser } from './hooks/useUser';
+import { MockUserService } from './services/UserService';
 
-function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.tsx</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
-}
+const service = new MockUserService(); // DIP
+
+const App = () => {
+  const user = useUser('123', service); // DIP
+
+  if (!user) return <p>Loading...</p>;
+
+  return <>
+  <UserCard user={user} /> {/* LSP */}
+    <form>
+      <TextInput
+        label="Name"
+        value={user.name}
+        onChange={(value) => (user.name = value)}
+      />
+      <EmailInput
+        label="Email"
+        value={user.email}
+        onChange={(value) => (user.email = value)}
+      />
+    </form>
+    </>
+};
 
 export default App;
